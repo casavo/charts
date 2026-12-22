@@ -12,10 +12,18 @@ repository:
   allow_rebase_merge: true
   delete_branch_on_merge: true
 
+# The teams as they are on the repository. The Settings app adds, changes and removes team access
+# to match this list, and applies `branches` only if every other section succeeded: a team that does
+# not exist, or that the app cannot grant, fails the teams section and `branches` is never applied.
+# Change a team here only once the change itself is meant to happen.
 teams:
-  - name: platform
-    permission: maintain
   - name: write
+    permission: push
+  - name: engineering
+    permission: admin
+  - name: data-ml
+    permission: maintain
+  - name: service-accounts
     permission: push
 
 branches:
@@ -35,5 +43,4 @@ branches:
       restrictions:
         users: []
         teams:
-          - platform
           - write
