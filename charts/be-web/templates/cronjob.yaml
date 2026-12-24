@@ -22,8 +22,8 @@ spec:
     spec:
       template:
         metadata:
+          {{- with $.Values.podAnnotations }}
           annotations:
-          {{- with .Values.podAnnotations }}
             {{- toYaml . | nindent 12 }}
           {{- end }}
           labels:
