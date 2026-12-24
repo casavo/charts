@@ -147,6 +147,22 @@ entries:
     version: 0.1.0
   be-multisvc:
   - apiVersion: v2
+    created: "2026-12-24T08:56:49.225656734Z"
+    description: Generic multi service BE application
+    digest: 234c13489da187e5534307c1bc9840f95bd1c45f61989ae4ddac569d776a4d75
+    home: https://github.com/Casavo/charts
+    kubeVersion: '>=1.23.0-0'
+    maintainers:
+    - email: engineering@casavo.com
+      name: Casavo
+    name: be-multisvc
+    sources:
+    - https://github.com/Casavo/charts
+    type: application
+    urls:
+    - https://github.com/casavo/charts/releases/download/be-multisvc-1.0.2/be-multisvc-1.0.2.tgz
+    version: 1.0.2
+  - apiVersion: v2
     created: "2026-10-30T10:04:20.849653416Z"
     description: Generic multi service BE application
     digest: a94769c1d557b41a4609ffa8a73bcd33346ccbea5327302f45635aa3082ec68f
@@ -839,6 +855,22 @@ entries:
     - https://github.com/casavo/charts/releases/download/be-multisvc-0.1.0/be-multisvc-0.1.0.tgz
     version: 0.1.0
   be-web:
+  - apiVersion: v2
+    created: "2026-12-24T08:56:49.432820012Z"
+    description: Generic web BE application
+    digest: 94072e389b2f3028ab4dd0c2df0469567488bcccfd282372d037e0947f990319
+    home: https://github.com/Casavo/charts
+    kubeVersion: '>=1.23.0-0'
+    maintainers:
+    - email: engineering@casavo.com
+      name: Casavo
+    name: be-web
+    sources:
+    - https://github.com/Casavo/charts
+    type: application
+    urls:
+    - https://github.com/casavo/charts/releases/download/be-web-0.23.1/be-web-0.23.1.tgz
+    version: 0.23.1
   - apiVersion: v2
     created: "2026-11-06T13:42:05.09281852Z"
     description: Generic web BE application
@@ -2163,4 +2195,4 @@ entries:
     urls:
     - https://github.com/casavo/charts/releases/download/static-proxy-0.1.0/static-proxy-0.1.0.tgz
     version: 0.1.0
-generated: "2026-11-06T13:42:05.093131131Z"
+generated: "2026-12-24T08:56:49.4344321Z"
