@@ -1,0 +1,18 @@
+name_suffix: demo
+
+resources:
+  - apiVersion: v1
+    kind: ConfigMap
+    metadata:
+      name: plain
+    data:
+      key: value
+
+templates:
+  - |
+    apiVersion: v1
+    kind: ConfigMap
+    metadata:
+      name: templated-{{ .Values.name_suffix }}
+    data:
+      key: value

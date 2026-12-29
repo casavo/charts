@@ -1,0 +1,31 @@
+image:
+  repository: registry.example.com/app
+  tag: "1.0.0"
+
+config:
+  environment: test
+
+secrets:
+  password: not-a-real-secret
+
+configVolume:
+  enabled: true
+  data:
+    config.yaml: |
+      environment: test
+
+secretsVolume:
+  enabled: true
+  data:
+    secrets.yaml: |
+      password: not-a-real-secret
+
+hooks:
+  - name: migrate_db
+    command: [app, migrate]
+  - name: seed
+    "on": post-install
+    weight: 5
+    command: [app]
+    args: [seed]
+    restartPolicy: Never

@@ -12,4 +12,6 @@ updates:
       - dependency-name: "anthropics/*"
       - dependency-name: "slackapi/*"
       - dependency-name: "abatilo/*"
+      - dependency-name: "azure/*"
+      - dependency-name: "helm/*"
 

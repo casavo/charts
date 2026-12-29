@@ -1,0 +1,87 @@
+image:
+  repository: registry.example.com/app
+  tag: "1.0.0"
+
+labels:
+  example.com/owner: demo
+
+podAnnotations:
+  example.com/team: demo
+
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 4
+
+podDisruptionBudget:
+  enabled: true
+  maxUnavailable: 1
+
+spreadContainersAccrossNodes: true
+
+deploymentStrategy:
+  type: RollingUpdate
+  rollingUpdate:
+    maxSurge: 1
+    maxUnavailable: 0
+
+nodeSelector:
+  kubernetes.io/arch: arm64
+
+tolerations:
+  - key: example.com/dedicated
+    operator: Exists
+    effect: NoSchedule
+
+podSecurityContext:
+  fsGroup: 2000
+
+securityContext:
+  runAsNonRoot: true
+
+env:
+  LOG_LEVEL: info
+
+envValueFrom:
+  POD_IP:
+    fieldRef:
+      fieldPath: status.podIP
+
+serviceAccount: app
+priorityClassName: high
+
+ingress:
+  enabled: true
+  className: nginx
+  hosts:
+    - host: app.example.com
+      paths: [/, /api]
+  tls:
+    - secretName: app-tls
+      hosts: [app.example.com]
+
+persistence:
+  enabled: true
+  size: 1Gi
+
+sidecarContainers:
+  proxy:
+    image: registry.example.com/proxy:1.0.0
+
+probes:
+  liveness:
+    enabled: true
+  readiness:
+    enabled: true
+  startup:
+    enabled: true
+
+monitoring:
+  metrics:
+    enabled: true
+    podMonitor: true
+  alerts:
+    - alert: ExampleError
+      expr: vector(1) > 0
+      labels:
+        severity: critical
