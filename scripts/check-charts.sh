@@ -8,6 +8,9 @@
 #
 # Every chart is rendered with its default values and with each file in tests/<chart>/. Those files
 # are not inside charts/ on purpose: the release workflow publishes every chart with a changed file.
+#
+# A `# expect: <text>` line in a values file makes the check fail if no line of the manifests is
+# <text>, leading spaces aside.
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
@@ -32,6 +35,15 @@ render() {
   helm template release "$1" --namespace default --kube-version "$KUBERNETES_VERSION" ${2:+--values "$2"}
 }
 
+# Prints the expected lines of a values file that the manifests do not have
+missing_lines() {
+  local expected
+  [ -n "$1" ] || return 0
+  while IFS= read -r expected; do
+    sed 's/^ *//' "$2" | grep -Fx -- "$expected" >/dev/null || echo "$expected"
+  done < <(sed -n 's/^# expect: //p' "$1")
+}
+
 chart_version() {
   awk '/^version:/ { print $2; exit }' | tr -d "\"'"
 }
@@ -42,7 +54,7 @@ latest() {
 }
 
 check_render() {
-  local failed=0 dir chart name values manifests="$WORK_DIR/manifests.yaml"
+  local failed=0 dir chart name values missing manifests="$WORK_DIR/manifests.yaml"
 
   if ! command -v kubeconform >/dev/null; then
     if [ -n "${CI:-}" ]; then
@@ -71,6 +83,10 @@ check_render() {
       elif command -v kubeconform >/dev/null &&
         ! kubeconform -strict -ignore-missing-schemas -kubernetes-version "$KUBERNETES_VERSION" "$manifests"; then
         echo "FAIL $chart ($name): invalid manifests"
+        failed=1
+      elif missing="$(missing_lines "$values" "$manifests")" && [ -n "$missing" ]; then
+        echo "FAIL $chart ($name): lines not found in the manifests"
+        printf '       %s\n' "${missing//$'\n'/$'\n'       }"
         failed=1
       else
         echo "ok   $chart ($name)"

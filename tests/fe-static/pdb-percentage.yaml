@@ -1,0 +1,9 @@
+# expect: minAvailable: 50%
+
+image:
+  repository: registry.example.com/app
+  tag: "1.0.0"
+
+podDisruptionBudget:
+  enabled: true
+  minAvailable: 50%

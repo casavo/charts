@@ -1,0 +1,25 @@
+# Helm reads unquoted numbers as floats: they must not become 1e+07
+# expect: MAX_BYTES: "10000000"
+# expect: EXACT: "1234567"
+# expect: RATIO: "0.00001"
+# expect: HALF: "0.5"
+# expect: SMALL: "42"
+# expect: TEXT: "10000000"
+# expect: FLAG: "true"
+# expect: value: "30000000"
+
+image:
+  repository: registry.example.com/app
+  tag: "1.0.0"
+
+config:
+  max_bytes: 10000000
+  exact: 1234567
+  ratio: 0.00001
+  half: 0.5
+  small: 42
+  text: "10000000"
+  flag: true
+
+env:
+  LIMIT: 30000000

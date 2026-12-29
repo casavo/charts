@@ -1,0 +1,9 @@
+# expect: maxUnavailable: 0
+
+image:
+  repository: registry.example.com/app
+  tag: "1.0.0"
+
+podDisruptionBudget:
+  enabled: true
+  maxUnavailable: 0

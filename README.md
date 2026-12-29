@@ -16,6 +16,9 @@ Every chart is rendered with its default values and with each file in `tests/<ch
 there when a change needs values that no existing case covers. Keep the files out of `charts/`:
 the release workflow publishes every chart with a changed file.
 
+To check a value and not only that the manifests are valid, add a line such as
+`# expect: maxUnavailable: 0` to the file: the check fails if the manifests do not have that line.
+
 ```console
 scripts/check-charts.sh render                  # lint, render and validate
 scripts/check-charts.sh versions origin/master  # a changed chart must raise its version
