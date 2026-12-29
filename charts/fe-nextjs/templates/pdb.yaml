@@ -10,11 +10,11 @@ metadata:
   labels:
 {{ include "app.labels" . | indent 4 }}
 spec:
-  {{- /* 0 is a valid value, but `with` and `if` alone take it as empty */}}
-  {{- if .Values.podDisruptionBudget.minAvailable | toString | regexMatch "^[0-9]" }}
+  {{- /* 0 is a valid value, but `if` alone takes it as empty */}}
+  {{- if or .Values.podDisruptionBudget.minAvailable (eq (toString .Values.podDisruptionBudget.minAvailable) "0") }}
   minAvailable: {{ .Values.podDisruptionBudget.minAvailable }}
   {{- end }}
-  {{- if .Values.podDisruptionBudget.maxUnavailable | toString | regexMatch "^[0-9]" }}
+  {{- if or .Values.podDisruptionBudget.maxUnavailable (eq (toString .Values.podDisruptionBudget.maxUnavailable) "0") }}
   maxUnavailable: {{ .Values.podDisruptionBudget.maxUnavailable }}
   {{- end }}
   selector:

@@ -1,0 +1,10 @@
+# An invalid value must reach Kubernetes, which rejects it, and not be dropped
+# expect: maxUnavailable: -1
+
+image:
+  repository: registry.example.com/app
+  tag: "1.0.0"
+
+podDisruptionBudget:
+  enabled: true
+  maxUnavailable: -1
