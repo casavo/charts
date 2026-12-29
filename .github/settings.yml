@@ -25,6 +25,8 @@ teams:
     permission: maintain
   - name: service-accounts
     permission: push
+  - name: infra
+    permission: push
 
 branches:
   - name: master
