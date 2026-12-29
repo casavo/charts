@@ -132,3 +132,15 @@ app: {{ include "app.name" .globals }}-worker-{{ .name | replace "_" "-" }}
 {{ toYaml . }}
 {{- end }}
 {{- end }}
+
+{{/*
+Quote a value. Helm reads the numbers of a values file as floats, and `quote` alone writes
+the large ones as 1e+07.
+*/}}
+{{- define "app.quote" -}}
+{{- if kindIs "float64" . -}}
+{{- toJson . | quote -}}
+{{- else -}}
+{{- quote . -}}
+{{- end -}}
+{{- end }}
