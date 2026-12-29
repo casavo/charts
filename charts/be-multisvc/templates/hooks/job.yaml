@@ -64,12 +64,12 @@ spec:
             {{- end }}
             {{- range $key, $value := $.Values.env }}
             - name: {{ $key }}
-              value: {{ $value | quote }}
+              value: {{ include "app.quote" $value }}
             {{- end }}
             {{- with .env }}
             {{- range $key, $value := . }}
             - name: {{ $key }}
-              value: {{ $value | quote }}
+              value: {{ include "app.quote" $value }}
             {{- end }}
             {{- end }}
           envFrom:

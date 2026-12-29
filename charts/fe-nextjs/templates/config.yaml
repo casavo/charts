@@ -7,6 +7,6 @@ metadata:
 data:
   {{- with .Values.config }}
   {{- range $key, $value := . }}
-  {{ $key | upper }}: {{ $value | quote }}
+  {{ $key | upper }}: {{ include "app.quote" $value }}
   {{- end }}
   {{- end }}

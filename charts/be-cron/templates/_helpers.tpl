@@ -60,3 +60,18 @@ Base labels
 {{ include "app.baseLabels" . }}
 app: {{ include "app.name" . }}
 {{- end }}
+
+{{/*
+Quote a value. Helm reads the numbers of a values file as floats, and `quote` alone writes
+the large ones as 1e+07.
+
+Numbers with more than 15 digits must be quoted in the values: Helm has already rounded them when
+it reads the file. Those below 0.000001 or from 1e21 up keep the scientific notation.
+*/}}
+{{- define "app.quote" -}}
+{{- if kindIs "float64" . -}}
+{{- toJson . | quote -}}
+{{- else -}}
+{{- quote . -}}
+{{- end -}}
+{{- end }}

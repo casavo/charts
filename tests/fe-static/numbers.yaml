@@ -1,0 +1,9 @@
+# Helm reads unquoted numbers as floats: they must not become 1e+07
+# expect: value: "30000000"
+
+image:
+  repository: registry.example.com/app
+  tag: "1.0.0"
+
+env:
+  LIMIT: 30000000

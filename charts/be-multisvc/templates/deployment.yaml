@@ -76,7 +76,7 @@ spec:
             {{- end }}
             {{- range $key, $value := .Values.env }}
             - name: {{ $key }}
-              value: {{ $value | quote }}
+              value: {{ include "app.quote" $value }}
             {{- end }}
           envFrom:
             {{- with .Values.envFrom }}
