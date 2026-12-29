@@ -1,0 +1,9 @@
+image:
+  repository: registry.example.com/app
+  tag: "1.0.0"
+
+crons:
+  refresh:
+    schedule: "*/5 * * * *"
+    suspend: false
+    command: [app, refresh]

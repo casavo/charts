@@ -1,0 +1,9 @@
+redirects:
+  old-site:
+    sources: [old.example.com, www.old.example.com]
+    target: https://new.example.com$request_uri
+    ingress:
+      className: nginx
+      tls:
+        - secretName: tls-old.example.com
+          hosts: [old.example.com, www.old.example.com]

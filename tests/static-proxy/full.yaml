@@ -1,0 +1,10 @@
+proxies:
+  assets:
+    target: assets.example.com
+    ingress:
+      className: nginx
+      host: app.example.com
+      pathType: Prefix
+      path:
+        backend: /
+        public: /assets

@@ -3,24 +3,56 @@ name: Pull request
 on:
   pull_request:
     branches: [ master ]
-    types: [ opened, synchronize ]
-    paths:
-      - charts/**
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+env:
+  KUBECONFORM_VERSION: v0.8.0
+  KUBECONFORM_SHA256: 9bc2bffbf71f261128533edaf912153948b7ff238f9a531ae6d34466ec287883
 
 jobs:
+  # No `paths` filter: a job that does not run cannot be a required check.
   lint:
     name: Helm lint
     runs-on: ubuntu-latest
 
     steps:
       - uses: actions/checkout@v7
-      - uses: azure/setup-helm@v3
         with:
-          version: v3.13.2
-      - name: Render charts
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5.1.0
+        with:
+          version: v4.3.3
+      - name: Install kubeconform
         run: |
-          for CHART_FILE in charts/**/Chart.yaml; do
-            helm dependency update $(dirname $CHART_FILE)
-            helm lint $(dirname $CHART_FILE)
-            helm template $(dirname $CHART_FILE) > /dev/null
-          done
+          curl -fsSL -o "$RUNNER_TEMP/kubeconform.tar.gz" \
+            "https://github.com/yannh/kubeconform/releases/download/$KUBECONFORM_VERSION/kubeconform-linux-amd64.tar.gz"
+          echo "$KUBECONFORM_SHA256  $RUNNER_TEMP/kubeconform.tar.gz" | sha256sum --check
+          mkdir -p "$RUNNER_TEMP/bin"
+          tar -xzf "$RUNNER_TEMP/kubeconform.tar.gz" -C "$RUNNER_TEMP/bin" kubeconform
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+      - name: Render and validate charts
+        run: scripts/check-charts.sh render
+      - name: Check chart versions
+        if: ${{ !cancelled() }}
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: scripts/check-charts.sh versions "$BASE_SHA"
+      - name: Show manifest changes
+        if: ${{ !cancelled() }}
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          scripts/check-charts.sh diff "$BASE_SHA" > "$RUNNER_TEMP/diff.md"
+          # A job summary holds at most 1 MiB
+          if [ "$(wc -c < "$RUNNER_TEMP/diff.md")" -lt 1000000 ]; then
+            cat "$RUNNER_TEMP/diff.md" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "The manifest diff is too large for the summary: run \`scripts/check-charts.sh diff\` locally." >> "$GITHUB_STEP_SUMMARY"
+          fi
